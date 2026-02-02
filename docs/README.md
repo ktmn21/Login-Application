@@ -11,11 +11,14 @@ Login Application is a simple command-line java application that demonstrates us
    3. If user exists with the given login name, and user state is **locked**, then login **fails**.
    1. If user exists with the given login name, and the password matches, then login is **successful**.
    2. If user does not exist with the provided login name, then login **fails**.
-   4. If user exists with the given login name, but the password does not match, then application increases failed login counter. If the failed login counter reaches the maximum (3), the application changes user state to **locked**.
+   4. If user exists with the given login name, but the password does not match, then the application increases
+      the failed login counter. If the failed login counter reaches the maximum (3), the application changes user state
+      to **locked**.
 5. Application prints login result to the console.
    1. If login was successful, then application writes *"Login successful"*.
    3. If login was unsuccessful due to locked user, then application writes *"User is locked"*. Application stops.
-   2. If login was unsuccessful, the application writes *"Invalid login name or password"*, and asks the user to login again (go to step 2).
+   2. If login was unsuccessful, the application writes *"Invalid login name or password"*, and asks the user
+      to login again (go to step 2).
 6. Application writes user details to the console: address.
 
 ## Application main classes
@@ -33,12 +36,14 @@ Login Application is a simple command-line java application that demonstrates us
 `UserService.login()` method description:
 
 - If login is successful, returns `LoginResult.SUCCESS`.
-- If login is unsuccessful due to user locked state, it throws `UserLockedException`.
-- If login is unsuccessful (user is unlocked), returns `LoginResult.UNSUCCESSFUL`.
+- If login is unsuccessful, and the user failed login counter has not reached the limit yet,
+  returns `LoginResult.UNSUCCESSFUL`.
+- If login is unsuccessful and the failed login counter reaches the limit, it throws `UserLockedException`.
 
 ## Unit Testing Exercise
 
-Write unit test for the `DefaultUserService` class.  In order to isolate `UserService` and its `UserStore` dependency, create a mock object and use in the test instead of the real `UserStore`.
+Write unit test for the `DefaultUserService` class.  In order to isolate `UserService` and its `UserStore` dependency,
+create a mock object and use in the test instead of the real `UserStore`.
 
 The following test cases must be covered:
 
@@ -46,7 +51,7 @@ The following test cases must be covered:
 2. Unsuccessful login with already locked user
 3. Unsuccessful login with existing user, wrong password
 4. Unsuccessful login with existing user, wrong password, user gets locked with this login attempt
-5. Unsuccessful login with non existing user
+5. Unsuccessful login with non-existing user
 6. Query Address of the authenticated user after successful login
 
 ### Using the `UserStore` mock object
